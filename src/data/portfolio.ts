@@ -14,7 +14,7 @@ const identity = {
   linkedin: 'https://www.linkedin.com/in/marcus-bomfim-625495367/',
 }
 
-/** O currículo de cada idioma: o português em PDF, e o inglês, refeito do zero. */
+/** O currículo de cada idioma, impresso pelo Edge a partir do HTML em curriculo-marcus-bomfim. */
 export const curriculum = {
   url: {
     pt: `${import.meta.env.BASE_URL}curriculo-marcus-bomfim.pdf`,
@@ -24,7 +24,7 @@ export const curriculum = {
     pt: 'Marcus-Bomfim-Curriculo-Full-Stack.pdf',
     en: 'Marcus-Bomfim-Resume-Full-Stack.pdf',
   },
-  updatedAt: { pt: 'ago. 2026', en: 'Nov 2026' },
+  updatedAt: { pt: 'nov. 2026', en: 'Nov 2026' },
 }
 
 const repositories = {
@@ -435,7 +435,7 @@ const pt: Content = {
         company: 'Prefeitura Municipal de São Vicente',
         role: 'Estagiário de Infraestrutura e Suporte de TI',
         area: 'Tecnologia da Informação',
-        period: 'mar. 2026 — atual',
+        period: 'mar. 2026 — nov. 2026',
         summary:
           'Suporte a usuários, manutenção de equipamentos, instalação de sistemas e diagnóstico de conectividade e redes.',
         highlights: [
@@ -841,7 +841,7 @@ const en: Content = {
         company: 'City of São Vicente',
         role: 'IT Infrastructure and Support Intern',
         area: 'Information Technology',
-        period: 'Mar 2026 — present',
+        period: 'Mar 2026 — Nov 2026',
         summary:
           'User support, equipment maintenance, system installation and diagnosis of connectivity and network issues.',
         highlights: [
