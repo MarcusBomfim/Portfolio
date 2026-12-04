@@ -30,7 +30,7 @@ export const curriculum = {
 const repositories = {
   crm: 'https://github.com/MarcusBomfim/crm-obras',
   asiaLog: 'https://github.com/MarcusBomfim/AsiaLogService',
-  dockers: 'https://github.com/MarcusBomfim/escala-avulsos',
+  ships: 'https://github.com/MarcusBomfim/gestao-escalas-navios',
 }
 
 /**
@@ -42,14 +42,14 @@ const demos: Partial<Record<keyof typeof repositories, string>> = {}
 const stacks = {
   crm: ['C# 14', '.NET 10', 'PostgreSQL', 'React', 'TypeScript', 'OpenTelemetry', 'Docker'],
   asiaLog: ['C#', '.NET 8', 'EF Core', 'SQL Server', 'Docker', 'Prometheus', 'Grafana'],
-  dockers: ['C# 14', '.NET 10', 'PostgreSQL', 'React', 'PWA', 'OpenTelemetry', 'Docker'],
+  ships: ['C# 14', '.NET 10', 'PostgreSQL', 'React', 'TypeScript', 'SignalR', 'Docker'],
 }
 
 /** As capturas de tela de verdade de cada estudo de caso, tiradas do repositório de cada um. */
 const screenshots = {
   crm: { type: 'screenshot', src: '/projects/crm-obras-funil.webp', width: 1200, height: 817, frame: 'desktop' },
   asiaLog: { type: 'screenshot', src: '/projects/asialogservice-interface.webp', width: 1200, height: 675, frame: 'desktop' },
-  dockers: { type: 'screenshot', src: '/projects/escala-avulsos-minha-escala.webp', width: 412, height: 1000, frame: 'phone' },
+  ships: { type: 'screenshot', src: '/projects/gestao-escalas-navios-torre.webp', width: 1200, height: 817, frame: 'desktop' },
 } as const
 
 /**
@@ -62,9 +62,9 @@ const others = {
     repository: 'https://github.com/MarcusBomfim/planejamento-obras',
     photo: { src: '/projects/outros/planejamento-obras.webp', width: 640, height: 400 },
   },
-  ships: {
-    repository: 'https://github.com/MarcusBomfim/gestao-escalas-navios',
-    photo: { src: '/projects/outros/gestao-escalas-navios.webp', width: 640, height: 400 },
+  dockers: {
+    repository: 'https://github.com/MarcusBomfim/escala-avulsos',
+    photo: { src: '/projects/outros/escala-avulsos.webp', width: 640, height: 400 },
   },
   concrete: {
     repository: 'https://github.com/MarcusBomfim/controle-concreto',
@@ -282,35 +282,35 @@ const pt: Content = {
         },
       },
       {
-        id: 'dockers',
-        title: 'Escala dos Avulsos',
-        category: 'Full Stack, acessibilidade e porto',
-        context: 'Projeto autoral · oito partes concluídas',
+        id: 'ships',
+        title: 'Gestão de Escalas de Navios',
+        category: 'Full Stack e operação portuária',
+        context: 'Projeto autoral · versão 1.0 concluída',
         description:
-          'A escala do trabalhador portuário avulso de Santos refeita para o celular e para quem já não enxerga tão bem: o estivador lê, numa frase, onde trabalha amanhã — ou por que ficou de fora, e até quando.',
+          'A passagem de um navio pelo porto num lugar só, da solicitação da escala à saída: o planejamento das janelas de berço, a operação de carga e uma torre de controle que se atualiza sozinha.',
         challenge:
-          'Mais de seis mil avulsos disputam as vagas pelo celular num sistema feito para computador: letra pequena, siglas e a escala numa tabela cheia de códigos. Muitos têm décadas de cais e aprenderam a profissão na escala presencial. Por trás da tela, a escala tem de respeitar a habilitação, o rodízio e o descanso de onze horas.',
+          'Uma escala junta previsões, negociações e eventos do armador, da agência, do terminal e da autoridade portuária. Espalhada em planilhas e mensagens, ela vira conflito de berço, histórico perdido e decisão tomada com informação velha.',
         solution:
-          'Escrevi as regras da escala em C# 14 e .NET 10 — habilitação, rodízio pela matrícula, descanso entre jornadas, frequência e extrato — num PostgreSQL que não deixa ninguém em duas jornadas. O aplicativo é um PWA em React, com letra que cresce num toque, contraste alto, a escala lida em voz alta, e que abre sem sinal no cais; a escala nova aparece sozinha na tela aberta.',
+          'Separei o sistema em C# 14 e .NET 10 em camadas que só dependem para dentro, sobre um PostgreSQL que não aceita duas janelas confirmadas no mesmo berço. O planejamento confere o comprimento, a boca e o calado do navio contra o berço e procura o conflito na mesma transação que confirma; cada organização vê só o que é dela, mas a reserva de outra ainda bloqueia o berço. A interface em React recebe as mudanças pelo SignalR, e o visitante entra com um clique numa conta só de leitura, com dados sintéticos.',
         highlights: [
-          'Todo "não" vem com o motivo e com o prazo',
-          'Letra grande num toque, contraste alto e a escala lida em voz alta',
-          'Tempo real: a escala que sai aparece sozinha na tela aberta',
-          'Testes de acessibilidade com o axe, no navegador de celular',
+          'Conflito de berço barrado pelo próprio banco de dados',
+          'O navio só atraca onde cabe: comprimento, boca e calado',
+          'Torre de controle em tempo real, com SignalR',
+          'Auditoria que só cresce e demonstração sem senha, só de leitura',
         ],
         metrics: [
-          { value: '703', label: 'testes automatizados' },
-          { value: '3', label: 'pipelines de CI/CD' },
-          { value: '24', label: 'decisões registradas' },
+          { value: '143', label: 'testes automatizados' },
+          { value: '4', label: 'pipelines de CI/CD' },
+          { value: '31', label: 'regras de negócio documentadas' },
         ],
-        technologies: stacks.dockers,
-        repository: repositories.dockers,
-        demo: demos.dockers,
+        technologies: stacks.ships,
+        repository: repositories.ships,
+        demo: demos.ships,
         preview: {
-          ...screenshots.dockers,
-          toolbar: 'Escala dos Avulsos / minha escala',
-          caption: 'Captura real: a escala de hoje no celular, numa frase.',
-          alt: 'Tela Minha escala no celular: hoje, à tarde, das 13h às 19h, sinaleiro no terno 1 do navio Atlântico Sul, no Terminal Cais Leste, berço 4',
+          ...screenshots.ships,
+          toolbar: 'Gestão de Escalas de Navios / torre de controle',
+          caption: 'Captura real: a torre de controle com os dados sintéticos da demonstração.',
+          alt: 'Torre de controle da Gestão de Escalas de Navios: 4 escalas ativas, 1 navio em operação, 3 escalas que requerem atenção, metade dos berços ocupada e o mapa do canal com os navios',
         },
       },
     ],
@@ -330,15 +330,15 @@ const pt: Content = {
           repository: others.planning.repository,
         },
         {
-          id: 'ships',
-          title: 'Gestão de Escalas de Navios',
+          id: 'dockers',
+          title: 'Escala dos Avulsos',
           summary:
-            'Escalas de navios nos terminais, do planejamento à operação, com a torre de controle em tempo real e uma entrada de demonstração sem senha. .NET 10 e React.',
+            'A escala do trabalhador portuário avulso de Santos no celular, para quem já não enxerga tão bem: onde trabalha amanhã, ou por que ficou de fora, numa frase. C# 14, .NET 10 e React, com 703 testes.',
           image: {
-            ...others.ships.photo,
-            alt: 'Torre de controle da Gestão de Escalas de Navios, com os navios e os berços em operação',
+            ...others.dockers.photo,
+            alt: 'Duas telas da Escala dos Avulsos no celular: numa, você vai trabalhar como sinaleiro no navio Atlântico Sul; na outra, você ficou de fora, com o motivo e a posição na espera',
           },
-          repository: others.ships.repository,
+          repository: others.dockers.repository,
         },
         {
           id: 'concrete',
@@ -688,35 +688,35 @@ const en: Content = {
         },
       },
       {
-        id: 'dockers',
-        title: 'Dock Workers’ Roster',
-        category: 'Full stack, accessibility and ports',
-        context: 'Personal project · all eight parts shipped',
+        id: 'ships',
+        title: 'Ship Call Management',
+        category: 'Full stack and port operations',
+        context: 'Personal project · version 1.0 complete',
         description:
-          'The work roster of the Port of Santos’ casual dock workers, rebuilt for the phone and for eyes that no longer see so well: the worker reads, in one sentence, where they work tomorrow — or why they were left out, and until when.',
+          'A ship’s passage through the port in one place, from the call request to departure: berth window planning, cargo operations and a control tower that updates itself.',
         challenge:
-          'More than six thousand casual dock workers compete for shifts on their phones through a system built for desktops: small print, acronyms and the roster in a table full of codes. Many have decades on the docks and learned the trade at the in-person roster. Behind the screen, the roster must respect qualifications, rotation and an eleven-hour rest.',
+          'A port call brings together forecasts, negotiations and events from the shipowner, the agency, the terminal and the port authority. Scattered across spreadsheets and messages, it turns into berth conflicts, lost history and decisions made on stale information.',
         solution:
-          'I wrote the roster rules in C# 14 and .NET 10 — qualification, rotation by registration number, rest between shifts, attendance and statement — on a PostgreSQL database that never puts anyone in two shifts. The app is a React PWA with text that grows with one tap, high contrast and the roster read aloud, and it opens without signal on the quay; a new roster shows up by itself on the open screen.',
+          'I split the system in C# 14 and .NET 10 into layers that only depend inwards, on a PostgreSQL database that refuses two confirmed windows at the same berth. Planning checks the ship’s length, beam and draft against the berth and looks for conflicts in the same transaction that confirms; each organization sees only its own data, yet another one’s booking still blocks the berth. The React interface receives changes through SignalR, and visitors get in with one click on a read-only account with synthetic data.',
         highlights: [
-          'Every "no" comes with the reason and the date it ends',
-          'Large text with one tap, high contrast and the roster read aloud',
-          'Real time: a new roster shows up by itself on the open screen',
-          'Accessibility tests with axe, in a mobile browser',
+          'Berth conflicts blocked by the database itself',
+          'A ship only berths where it fits: length, beam and draft',
+          'Real-time control tower with SignalR',
+          'Append-only audit trail and a password-free, read-only demo',
         ],
         metrics: [
-          { value: '703', label: 'automated tests' },
-          { value: '3', label: 'CI/CD pipelines' },
-          { value: '24', label: 'recorded decisions' },
+          { value: '143', label: 'automated tests' },
+          { value: '4', label: 'CI/CD pipelines' },
+          { value: '31', label: 'documented business rules' },
         ],
-        technologies: stacks.dockers,
-        repository: repositories.dockers,
-        demo: demos.dockers,
+        technologies: stacks.ships,
+        repository: repositories.ships,
+        demo: demos.ships,
         preview: {
-          ...screenshots.dockers,
-          toolbar: 'Dock Workers’ Roster / my roster',
-          caption: 'Actual screenshot: today’s shift on the phone, in one sentence.',
-          alt: 'My roster screen on a phone: today, in the afternoon from 1 pm to 7 pm, signaller in gang 1 on the ship Atlântico Sul, Cais Leste terminal, berth 4',
+          ...screenshots.ships,
+          toolbar: 'Ship Call Management / control tower',
+          caption: 'Actual screenshot: the control tower with the demo’s synthetic data.',
+          alt: 'Ship Call Management control tower: 4 active calls, 1 ship in operation, 3 calls needing attention, half of the berths occupied and the channel map with the ships',
         },
       },
     ],
@@ -736,15 +736,15 @@ const en: Content = {
           repository: others.planning.repository,
         },
         {
-          id: 'ships',
-          title: 'Ship Call Management',
+          id: 'dockers',
+          title: 'Dock Workers’ Roster',
           summary:
-            'Ship calls at port terminals, from planning to operation, with a real-time control tower and password-free demo access. .NET 10 and React.',
+            'The Port of Santos’ casual dock worker roster on the phone, for eyes that no longer see so well: where they work tomorrow, or why they were left out, in one sentence. C# 14, .NET 10 and React, with 703 tests.',
           image: {
-            ...others.ships.photo,
-            alt: 'Ship Call Management control tower, with the ships and berths in operation',
+            ...others.dockers.photo,
+            alt: 'Two Dock Workers’ Roster screens on a phone: in one, you will work as signaller on the ship Atlântico Sul; in the other, you were left out, with the reason and your place in the waiting list',
           },
-          repository: others.ships.repository,
+          repository: others.dockers.repository,
         },
         {
           id: 'concrete',
